@@ -1,0 +1,30 @@
+Herdr Pinned Spaces
+Copyright 2026 Alex.Dai
+
+This package is not affiliated with, endorsed by, or sponsored by the Herdr
+project. "Herdr" is used only to name the software this package works with.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package contains modified copies of files from the Herdr desktop app
+(https://github.com/herdrdev/herdr-app), which is licensed under the Apache
+License, Version 2.0. The copies are based on herdr-app 0.1.12. Each modified
+file below states in its header that it was changed (the layout is JSON and
+cannot carry comments, so it is listed here instead), and RECIPE.md describes
+every change.
+
+  mods/pinned-spaces/main.js    modified copy of defaults/mods/spaces/main.js
+  mods/pinned-menu/main.js      modified copy of defaults/mods/menu/main.js
+  mods/pinned-status/main.js    modified copy of defaults/mods/workspace-status/main.js
+  mods/pinned-palette/main.js   modified copy of defaults/frame/palette/main.js
+  layouts/pinned.json           modified copy of defaults/layouts/main.json
+
+The matching mod.json files record their source in "cloned_from".
+
+The remaining files (mods/pinned-guard, mods/pinned-toggle, keys.json,
+layouts/pinned.svg, preview.png, README.md, RECIPE.md) are original to this
+package.
+
+This package does not contain any Herdr icon, font, or other bundled asset.
+The pin icons it draws are read at run time from the user's own installation
+(mods/workspace-chrome/pin.svg and pin-off.svg).

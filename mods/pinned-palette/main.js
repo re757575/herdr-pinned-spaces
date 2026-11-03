@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Modified copy of Herdr's built-in command palette (defaults/frame/palette in https://github.com/herdrdev/herdr-app, Apache License 2.0),
+// based on herdr-app 0.1.12.
+// Changes: hides the Close space / Close tab / Close pane entries that would close a pinned space.
+// See NOTICE and RECIPE.md.
+
 // The frame's command palette: everything you can do, by name, with its key.
 // Places (spaces, tabs) stay in the picker. Fuzzy: your letters in
 // order, word starts and runs rank higher. Empty: recent first, then every

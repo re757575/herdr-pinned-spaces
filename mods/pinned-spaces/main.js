@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Modified copy of Herdr's built-in `spaces` mod (defaults/mods/spaces in https://github.com/herdrdev/herdr-app, Apache License 2.0),
+// based on herdr-app 0.1.12.
+// Changes: shows a pin icon after the name of pinned spaces (full and compact rows), and opens `pinned-menu` instead of `menu` on right click.
+// See NOTICE and RECIPE.md.
+
 // Workspace spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
 // its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list, not here. Click to

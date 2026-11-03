@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Modified copy of Herdr's built-in `menu` mod (defaults/mods/menu in https://github.com/herdrdev/herdr-app, Apache License 2.0),
+// based on herdr-app 0.1.12.
+// Changes: adds Pin space / Unpin space to the space menu and hides Close for pinned spaces.
+// See NOTICE and RECIPE.md.
+
 // Context menus (Herdr's items). Opened as a popup with
 // props { tab: "pane" | "tab" | "space" | "global", target }.
 // ↑/↓ move, Enter runs, Esc closes. An item is [label, command, args];

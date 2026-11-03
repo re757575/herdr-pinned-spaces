@@ -82,7 +82,18 @@ herdr-app do layout.switch '{"name":"pinned"}'
 | `mods/pinned-toggle/` | 接管 `cmd-shift-k` |
 | `keys.json` | 要合併的三個按鍵 |
 | `RECIPE.md` | 從零重建的說明，也是各複製品相對原版改動的完整記錄 |
+| `LICENSE`、`NOTICE` | Apache License 2.0 全文，以及內建元件修改版複本的來源與修改聲明 |
 
 ## 移除
 
 刪除 `~/.config/herdr-app/mods/` 下六個 `pinned-*` 資料夾與 `layouts/pinned.json`、`layouts/pinned.svg`，把 `keys.json` 的三筆改回原值（`cmd-w` → `tab.close`、`cmd-shift-p` → `app.palette`，`cmd-shift-k` 刪除），再按 `cmd-shift-l` 切回內建的 `main`。
+
+## 授權
+
+本套件以 [Apache License 2.0](LICENSE) 授權。
+
+- **內含 herdr-app 內建檔案的修改版複本。** `pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette` 與 `layouts/pinned.json` 是 herdr-app 0.1.12 內建的 `spaces`、`menu`、`workspace-status`、`frame/palette`、`main` layout 的複本。[herdr-app](https://github.com/herdrdev/herdr-app) 本身是 Apache License 2.0，`LICENSE` 就是隨 app 附的那份標準全文，所以整個套件沿用同一個授權。
+- **依 Apache 2.0 第 4 條的做法：** 附上授權全文；四個 mod 的 `main.js` 開頭標明來源與「已修改」；layout 是 JSON、不能放註解，改在 [`NOTICE`](NOTICE) 列出；`mod.json` 的 `cloned_from` 記錄來源版本；各項修改的細節見 [`RECIPE.md`](RECIPE.md)。
+- **非官方：** 本套件與 Herdr 專案沒有隸屬關係，也未獲其背書。「Herdr」一詞只用來指出相容的對象。
+- **不含官方圖示、字型或其他附帶資產。** 圖釘是執行時讀取你自己安裝的 herdr-app 內的 `workspace-chrome/pin.svg`、`pin-off.svg`；`layouts/pinned.svg` 與 `preview.png` 是自繪的示意圖。
+- 依 Apache 2.0，本套件依「現狀」提供，不附帶任何擔保。

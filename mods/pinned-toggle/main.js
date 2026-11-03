@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Alex.Dai
+
 // 切換目前 space 的釘選狀態（釘選清單存在 shared("pinnedSpaces")）。
 import { View, div } from "gpui-kit";
 import { props, closeOverlay, spaces, shared, setShared, notify } from "herdr";

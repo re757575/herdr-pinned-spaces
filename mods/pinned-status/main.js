@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Modified copy of Herdr's built-in `workspace-status` mod (defaults/mods/workspace-status in https://github.com/herdrdev/herdr-app, Apache License 2.0),
+// based on herdr-app 0.1.12.
+// Changes: the command palette hint and click target use `pinned-palette` instead of the built-in `app.palette`.
+// See NOTICE and RECIPE.md.
+
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, agents, theme, run, window, keys } from "herdr";
