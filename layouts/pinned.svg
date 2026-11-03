@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Pinned：側邊欄的 space 名稱旁有圖釘；示意圖，非實際截圖 -->
+  <rect width="320" height="200" fill="#16161e"/>
+  <!-- sidebar -->
+  <rect width="86" height="200" fill="#1a1b26"/>
+  <rect x="86" width="1" height="200" fill="#2a2e42"/>
+  <rect x="10" y="9" width="8" height="8" rx="2" fill="#7aa2f7"/>
+  <rect x="23" y="11" width="26" height="4" rx="2" fill="#a9b1d6"/>
+  <rect x="10" y="30" width="22" height="3" rx="1.5" fill="#565f89"/>
+  <!-- space rows -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#c0caf5">
+    <rect x="5" y="38" width="76" height="14" rx="4" fill="#2a2e42"/>
+    <rect x="9" y="41" width="8" height="8" rx="2" fill="#e0af68"/>
+    <text x="21" y="47.5">api-server</text>
+    <path d="M62 41.5h5l-.6 2.4 1.8 1.2v.8h-3v2.2h-.4v-2.2h-3v-.8l1.8-1.2z" fill="#7aa2f7"/>
+    <rect x="9" y="58" width="8" height="8" rx="2" fill="#9ece6a"/>
+    <text x="21" y="64.5">web-app</text>
+    <path d="M62 58.5h5l-.6 2.4 1.8 1.2v.8h-3v2.2h-.4v-2.2h-3v-.8l1.8-1.2z" fill="#7aa2f7"/>
+    <rect x="9" y="75" width="8" height="8" rx="2" fill="#bb9af7"/>
+    <text x="21" y="81.5">scratch</text>
+    <rect x="9" y="92" width="8" height="8" rx="2" fill="#f7768e"/>
+    <text x="21" y="98.5">notes</text>
+  </g>
+  <!-- agents list -->
+  <rect x="10" y="116" width="20" height="3" rx="1.5" fill="#565f89"/>
+  <rect x="9" y="124" width="68" height="11" rx="4" fill="#1f2335"/>
+  <rect x="9" y="139" width="68" height="11" rx="4" fill="#1f2335"/>
+  <!-- tab bar -->
+  <rect x="87" width="233" height="20" fill="#1a1b26"/>
+  <rect x="94" y="5" width="34" height="11" rx="4" fill="#2a2e42"/>
+  <!-- terminal card -->
+  <rect x="94" y="28" width="219" height="146" rx="6" fill="#1a1b26" stroke="#7aa2f7" stroke-width="0.8"/>
+  <g fill="#3b4261">
+    <rect x="104" y="42" width="90" height="3" rx="1.5"/>
+    <rect x="104" y="52" width="140" height="3" rx="1.5"/>
+    <rect x="104" y="62" width="70" height="3" rx="1.5"/>
+    <rect x="104" y="72" width="120" height="3" rx="1.5"/>
+  </g>
+  <!-- status bar -->
+  <rect x="87" y="186" width="233" height="14" fill="#1a1b26"/>
+  <rect x="94" y="191" width="40" height="3" rx="1.5" fill="#565f89"/>
+  <rect x="268" y="191" width="44" height="3" rx="1.5" fill="#565f89"/>
+</svg>

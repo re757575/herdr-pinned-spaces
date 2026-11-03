@@ -1,0 +1,7 @@
+{
+  "global": {
+    "cmd-w": "mod.open:pinned-guard",
+    "cmd-shift-k": "mod.open:pinned-toggle",
+    "cmd-shift-p": "mod.open:pinned-palette"
+  }
+}

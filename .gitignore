@@ -1,0 +1,4 @@
+# herdr-app 對 mod 資料夾執行 check／載入時自動產生的型別檔
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json
+.DS_Store
