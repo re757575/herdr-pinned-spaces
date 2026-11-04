@@ -4,7 +4,7 @@
 
 ![Pinned](preview.png)
 
-> 上圖是示意圖，不是實際截圖。
+> 上圖是 herdr-app 的實際截圖（已裁切），使用示範用的 space 名稱（`api-server`、`web-app`、`docs`、`scratch`），其中 `api-server` 與 `web-app` 已釘選。為了不顯示個人資料，拍攝時側邊欄只列出這四個示範 space，並隱藏了 agents 清單；這不影響本套件的行為。
 
 herdr-app 沒有內建這個功能：內建的 `terminal.pin` 只能釘選 agent，`space.close` 也沒有鎖定的參數。這個套件是一個 layout 加六個 mod，其中四個是複製內建元件後修改的。
 
@@ -95,5 +95,5 @@ herdr-app do layout.switch '{"name":"pinned"}'
 - **內含 herdr-app 內建檔案的修改版複本。** `pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette` 與 `layouts/pinned.json` 是 herdr-app 0.1.12 內建的 `spaces`、`menu`、`workspace-status`、`frame/palette`、`main` layout 的複本。[herdr-app](https://github.com/herdrdev/herdr-app) 本身是 Apache License 2.0，`LICENSE` 就是隨 app 附的那份標準全文，所以整個套件沿用同一個授權。
 - **依 Apache 2.0 第 4 條的做法：** 附上授權全文；四個 mod 的 `main.js` 開頭標明來源與「已修改」；layout 是 JSON、不能放註解，改在 [`NOTICE`](NOTICE) 列出；`mod.json` 的 `cloned_from` 記錄來源版本；各項修改的細節見 [`RECIPE.md`](RECIPE.md)。
 - **非官方：** 本套件與 Herdr 專案沒有隸屬關係，也未獲其背書。「Herdr」一詞只用來指出相容的對象。
-- **不含官方圖示、字型或其他附帶資產。** 圖釘是執行時讀取你自己安裝的 herdr-app 內的 `workspace-chrome/pin.svg`、`pin-off.svg`；`layouts/pinned.svg` 與 `preview.png` 是自繪的示意圖。
+- **套件檔案不含官方圖示、字型或其他附帶資產。** 圖釘是執行時讀取你自己安裝的 herdr-app 內的 `workspace-chrome/pin.svg`、`pin-off.svg`；`layouts/pinned.svg` 是自繪的示意圖。`preview.png` 是 herdr-app 介面的截圖，畫面中會看到 Herdr 的介面與標誌，僅用來說明本套件的外觀。
 - 依 Apache 2.0，本套件依「現狀」提供，不附帶任何擔保。

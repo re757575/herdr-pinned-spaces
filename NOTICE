@@ -22,9 +22,11 @@ every change.
 The matching mod.json files record their source in "cloned_from".
 
 The remaining files (mods/pinned-guard, mods/pinned-toggle, keys.json,
-layouts/pinned.svg, preview.png, README.md, RECIPE.md) are original to this
-package.
+layouts/pinned.svg, README.md, RECIPE.md) are original to this package.
 
-This package does not contain any Herdr icon, font, or other bundled asset.
-The pin icons it draws are read at run time from the user's own installation
-(mods/workspace-chrome/pin.svg and pin-off.svg).
+preview.png is a screenshot, taken with demo data, of the Herdr desktop app
+running this layout. It shows Herdr's interface and logo for illustration only.
+
+This package does not contain any Herdr icon, font, or other bundled asset as
+a file. The pin icons it draws are read at run time from the user's own
+installation (mods/workspace-chrome/pin.svg and pin-off.svg).

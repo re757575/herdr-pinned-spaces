@@ -4,7 +4,7 @@
 
 ![Pinned](preview.png)
 
-> `preview.png` 與 `layouts/pinned.svg` 是示意圖，不是實際截圖。
+> `preview.png` 是 herdr-app 的實際截圖（已裁切），使用中性名稱的示範 space，拍攝時側邊欄只列出示範 space、agents 清單已隱藏以免顯示個人資料。`layouts/pinned.svg` 是設定畫面用的示意圖，不是截圖。
 
 基準版本：herdr-app **0.1.12**。
 
@@ -96,7 +96,7 @@
 
 *會執行的程式與讀取的檔案*（安裝前必須告知使用者）：複製自內建的 `pinned-spaces` 與 `pinned-menu` 會透過 `exec` 對各 space 所在資料夾執行 `git`（`status --porcelain=v2`、`rev-parse`，用來顯示分支、ahead／behind 與判斷 worktree），`pinned-spaces` 另用 `hc` 查詢與重新連線其他機器（例如 `hc machine ls --json`），並用 `watchFolder` 監看 space 的 repo 資料夾。這些行為和內建 `spaces`／`menu` 相同，本 layout 沒有新增。**沒有任何元件連網**（沒有 `fetch`）；`pinned-guard`、`pinned-toggle`、`pinned-palette`、`pinned-status` 不執行任何程式。
 
-*美術*：`layouts/pinned.svg`（320×200 的示意圖，深色背景、左側欄四個 space 其中兩個帶圖釘）；`preview.png` 由它轉出，1280×800。
+*美術*：`layouts/pinned.svg`（320×200 的示意圖，深色背景、左側欄四個 space 其中兩個帶圖釘）；`preview.png`（1800×1000）是 herdr-app 0.1.12 在 `pinned` layout 下的截圖，裁成左上角：側欄有四個示範 space（`api-server`、`web-app`、`docs`、`scratch`），前兩個已釘選，目前顯示 `api-server`，終端機提示字元為 `$`。
 
 **Watch out:**
 
