@@ -16,7 +16,7 @@ herdr.dev 不讀版本，收錄靠 repo 的 topic（`herdr-layout`、`herdr-mod`
 
 ## 2. 修改與驗證
 
-1. 在 repo 內修改。動到四個複製品（`pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette`）或 `layouts/pinned.json` 時，同步更新 `RECIPE.md` 的改動說明，並確認每個複製品的檔頭仍標明來源、基準版本與修改內容；新增或移除複製品時也要更新 `NOTICE` 的清單（Apache 2.0 第 4 條）。
+1. 在 repo 內修改。動到五個複製品（`pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette`、`pinned-agents`）或 `layouts/pinned.json` 時，同步更新 `RECIPE.md` 的改動說明，並確認每個複製品的檔頭仍標明來源、基準版本與修改內容；新增或移除複製品時也要更新 `NOTICE` 的清單（Apache 2.0 第 4 條）。
 2. 每個 mod 跑 `herdr-app check mods/<name>`，`herdr-app status` 的 `errors` 要是空的。`check` 會在 mod 資料夾寫入 `gpui-kit.d.ts` 與 `jsconfig.json`（已在 `.gitignore`），確認它們沒有被 `git add`。
 3. `check` 不會跑按鍵與點擊，互動項目要在 herdr-app 裡手動驗證，逐條對照 `RECIPE.md` 的「Done when」。驗證前備份 `keys.json` 並記下目前的 layout、space 與釘選清單，驗證完全部還原並逐項核對。
 4. 要換 `preview.png`：只用中性名稱的示範 space，不得出現專案名稱、對話標題、使用者名稱或主機名稱；提交前用 `strings -n 4 preview.png` 掃一次內嵌字串。
@@ -28,7 +28,7 @@ herdr.dev 不讀版本，收錄靠 repo 的 topic（`herdr-layout`、`herdr-mod`
 - `README.md`：「需求」與「限制」
 - `RECIPE.md`：「基準版本」、「美術」、「Watch out」
 - `NOTICE`：`based on herdr-app x.y.z`
-- 四個複製品 `main.js` 檔頭的 `based on herdr-app x.y.z`
+- 五個複製品 `main.js` 檔頭的 `based on herdr-app x.y.z`
 - `mod.json` 與 layout 的 `cloned_from`（重新 `mod.clone`／`layout.clone` 會自動產生）
 
 ## 4. Commit 與推送

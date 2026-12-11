@@ -41,7 +41,7 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "agents"
+                "mod": "pinned-agents"
               },
               "size": {
                 "weight": 1

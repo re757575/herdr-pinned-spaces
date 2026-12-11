@@ -6,11 +6,11 @@
 
 > `preview.png` 是 herdr-app 的實際截圖（已裁切），使用中性名稱的示範 space，拍攝時側邊欄只列出示範 space、agents 清單已隱藏以免顯示個人資料。`layouts/pinned.svg` 是設定畫面用的示意圖，不是截圖。
 
-基準版本：herdr-app **0.1.12**。
+基準版本：herdr-app **0.1.12**（`pinned-agents` 是 **0.1.21**，整個套件需要 0.1.21）。
 
 **What you see:**
 
-和內建 `main` layout 完全相同，只有 spaces 清單不同。從左到右：
+和內建 `main` layout 完全相同，只有 spaces 清單與 agents 清單的右鍵選單不同。從左到右：
 
 - 左側欄（268px，可拖曳 44–480px，背景 `chrome`）：上方 46px 的 `workspace-chrome` 標題列；中間 spaces 清單與 agents 清單各佔一半高度（各至少 90px）；底部 69px 的 `workspace-chrome` footer。
 - 右側：上方 42px 的分頁列（`tabs`）；中間是目前分頁的終端機（每個 pane 是帶 header 的圓角卡片）；右側有 368px 的 Files／Changes 面板，預設隱藏；底部 28px 的狀態列。
@@ -21,6 +21,7 @@
 **How it behaves:**
 
 - agents 清單、agent 狀態（working、blocked、done、idle）的顯示與內建 `main` 完全相同；spaces 清單本身不顯示 agent 狀態，這點沒有改。
+- agents 清單的 agent 列（含收合窄欄的列與子 agent 列）按右鍵：在滑鼠位置開出 240×104 的選單，三個項目：「複製 ID」（右側灰字顯示 ID，例如 `t10x`）、「複製 hc send 指令」（複製 `hc send t10x `，結尾有空格）、「複製 Claude session ID」（右側先顯示「讀取中…」，讀到後顯示 ID 前 8 碼；前景不是 Claude Code 時顯示「不是 Claude Code」且項目變灰不能點）。點項目後複製到剪貼簿並關閉選單。其他機器上的 agent，ID 是含機器名稱的位址（`vps/t7`）。
 - space 上按右鍵：選單是 Rename、**Pin space**（已釘選時為 **Unpin space**，圖示換成斜線圖釘）、（git repo 才有的 worktree 項目）、Close。**已釘選的 space 沒有 Close。** 點 Pin／Unpin 立即切換，圖釘即時出現或消失，不跳確認。
 - `cmd-shift-k`：切換目前 space 的釘選，右上角跳出「已釘選」或「已取消釘選」的通知。
 - `cmd-w`：關目前的 tab。**目前 space 已釘選且只剩最後一個 tab 時不關**，改跳警告通知「Space 已釘選」；已釘選但還有其他 tab 時照常關。
@@ -31,7 +32,7 @@
 
 釘選清單存在共用狀態 `shared("pinnedSpaces")`：space id 的陣列。所有元件都用這個 key 讀寫（`setShared("pinnedSpaces", …)`），改了會讓所有 mod 重新渲染。
 
-*Layout* `layouts/pinned.json`：`herdr-app do layout.clone '{"name":"main","as":"pinned"}'` 複製 `main`，只改兩處：`spaces` 區塊的 `content.mod` 由 `spaces` 改成 `pinned-spaces`；`status` 區塊的 `content.mod` 由 `workspace-status` 改成 `pinned-status`。根節點加 `"preview": "layouts/pinned.svg"`。其他區塊（`brand`、`agents`、`tabs`、`main`、`files`、`changes`、`workspace-chrome` footer）維持內建的 mod。
+*Layout* `layouts/pinned.json`：`herdr-app do layout.clone '{"name":"main","as":"pinned"}'` 複製 `main`，只改三處：`spaces` 區塊的 `content.mod` 由 `spaces` 改成 `pinned-spaces`；`agents` 區塊的 `content.mod` 由 `agents` 改成 `pinned-agents`；`status` 區塊的 `content.mod` 由 `workspace-status` 改成 `pinned-status`。根節點加 `"preview": "layouts/pinned.svg"`。其他區塊（`brand`、`tabs`、`main`、`files`、`changes`、`workspace-chrome` footer）維持內建的 mod。
 
 *Mods*（全放 `mods/`，每個都要通過 `herdr-app check`）：
 
@@ -40,6 +41,7 @@
 | `pinned-spaces` | `herdr-app do mod.clone '{"name":"spaces","as":"pinned-spaces"}'` | 三處修改，見下 |
 | `pinned-menu` | `mod.clone` 複製 `menu` | 見下 |
 | `pinned-status` | `mod.clone` 複製 `workspace-status` | 兩處修改，見下 |
+| `pinned-agents` | `herdr-app do mod.clone '{"name":"agents","as":"pinned-agents"}'`（0.1.21） | 右鍵選單，見下 |
 | `pinned-palette` | 把 `~/.config/herdr-app/frame/palette/` 的 `main.js` 複製過來（`frame/` 下的不能 `mod.clone`） | 見下，另需 `mod.json` |
 | `pinned-guard` | 全新 | 接管 `cmd-w` |
 | `pinned-toggle` | 全新 | 接管 `cmd-shift-k` |
@@ -60,6 +62,14 @@
 4. `choose()` 最前面加：`if (it[1] === "space.pin") setPinned(it[2].id, it[2].pinned);`，原本的 `if (it[1] === "worktree")` 改成 `else if`。`"space.pin"` 不是 herdr 指令，由本 mod 自己處理。
 
 **`pinned-status`**（複製自 `workspace-status`）：`hint()` 找按鍵的條件 `k.action === "app.palette"` 改成 `"mod.open:pinned-palette"`；點擊的 `run("app.palette")` 改成 `run("mod.open", { name: "pinned-palette" })`。
+
+**`pinned-agents`**（複製自 0.1.21 的 `agents`；`mod.clone` 已把排序選單的 `openOverlay` 改成 `"pinned-agents"`）：
+1. 從 `herdr` 多 import `hc`、`exec`、`home`、`readTextFile`。
+2. 檔案頂端加 `openIdMenu(address, e, cx)`：`cx.stop_propagation()` 後 `openOverlay({ mod: "pinned-agents", kind: "popup", width: 240, height: 104, at: e.position, props: { idMenu: address } })`。`at` 一定要給按下的位置，否則 popup 會開在預設的 pointer 位置。
+3. 檔案頂端加 `async claudeSession(address)`：`hc(["get", address])` 的 JSON 取 `foreground.pid`，讀 `~/.claude/sessions/<pid>.json` 的 `sessionId`（本機用 `readTextFile(`${home()}/…`)`；位址含 `/` 時用 `exec("sh", ["-c", "cat ~/.claude/sessions/<pid>.json"], { on: 機器 })`）；任何一步失敗回傳 `null`。
+4. `init()`：`props().idMenu` 存在時，`cx.spawn` 呼叫 `claudeSession` 存到 `this.session`（`undefined` 是讀取中、`null` 是讀不到），完成後 `cx.notify()`，然後 `return`。
+5. 新增 `idMenu(t)`，`render()` 在 `sortMenu` 判斷之後加 `if (props()?.idMenu) return this.idMenu(t);`。三個項目 `[id, 標籤, 要複製的文字, 右側提示]`，樣式同 `sortMenu` 的列；要複製的文字為 `null` 時文字用 `t.dim`、不掛 hover 與點擊。點擊：`cx.write_to_clipboard(text)` 後 `closeOverlay(props().overlay)`。
+6. `row()` 的兩種列（收合與一般）和 `subRow()` 都加 `.on_mouse_down("right", (e, cx) => openIdMenu(位址, e, cx))`。
 
 **`pinned-palette`**（複製自 `frame/palette/main.js`）：
 1. 從 `herdr` 多 import `spaces`。
@@ -90,7 +100,7 @@
 | `cmd-shift-k` | `mod.open:pinned-toggle` |
 | `cmd-shift-p` | `mod.open:pinned-palette` |
 
-*內建元件與資產*：`workspace-chrome`（標題列、footer，以及 `pin.svg`、`pin-off.svg`、`branch.svg` 等圖示）、`agents`、`tabs`、`pane`、`files`、`changes`、`worktree`（右鍵選單的 worktree 項目開啟）、`prompt`（指令面板的 Duplicate mod）。
+*內建元件與資產*：`workspace-chrome`（標題列、footer，以及 `pin.svg`、`pin-off.svg`、`branch.svg` 等圖示）、`tabs`、`pane`、`files`、`changes`、`worktree`（右鍵選單的 worktree 項目開啟）、`prompt`（指令面板的 Duplicate mod）。
 
 *herdr 函式與指令*：`spaces()`、`shared()`、`setShared()`、`run()`、`notify()`、`openOverlay()`、`closeOverlay()`、`props()`、`keys()`；指令 `tab.close`、`mod.open`。
 
@@ -108,16 +118,18 @@
 - 只擋「使用者操作」的路徑。擋不住：`herdr-app do space.close`、`herdr-app do app.palette`、`terminals` layout 的工具列面板按鈕。tab 列上的 × 是否繞過 `pinned-guard`，**尚未驗證**。
 - `herdr-app check` 只檢查初始畫面，不會跑按鍵與點擊的邏輯，所以「Done when」裡的互動項目要在 app 裡手動做。
 - 對 repo 內的 mod 資料夾跑 `check` 會自動寫入 `gpui-kit.d.ts` 與 `jsconfig.json`，不要把它們放進分享的套件。
-- 複製品基準是 0.1.12；其他版本的內建 `spaces`、`menu`、`workspace-status`、`frame/palette` 可能不同，請重新 `mod.clone` 後照上面的修改重做，不要直接複製這裡的檔案。
+- `pinned-agents` 讀的 `~/.claude/sessions/<pid>.json` 是 Claude Code 的內部檔案，格式改了就讀不到 session ID（選單顯示「不是 Claude Code」，其他項目不受影響）。
+- 複製品基準是 0.1.12（`pinned-agents` 是 0.1.21）；其他版本的內建 `spaces`、`menu`、`workspace-status`、`frame/palette`、`agents` 可能不同，請重新 `mod.clone` 後照上面的修改重做，不要直接複製這裡的檔案。
 
 **Done when:**
 
-1. 六個 mod（`pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette`、`pinned-guard`、`pinned-toggle`）各自 `herdr-app check mods/<name>` 通過，`herdr-app status` 的 `errors` 是空陣列。
+1. 七個 mod（`pinned-spaces`、`pinned-menu`、`pinned-status`、`pinned-palette`、`pinned-agents`、`pinned-guard`、`pinned-toggle`）各自 `herdr-app check mods/<name>` 通過，`herdr-app status` 的 `errors` 是空陣列。
 2. `herdr-app do layout.switch '{"name":"pinned"}'` 之後，視窗外觀與內建 `main` 一致，spaces 清單正常顯示。
-3. 按 `cmd-shift-k`：目前 space 名稱旁出現圖釘並跳「已釘選」通知，`shared.json` 的 `pinnedSpaces` 含該 space 的 id；再按一次圖釘消失，id 從陣列移除。
+3. 按 `cmd-shift-k`：目前 space 名稱旁出現圖釘並跳「已釘選」通知，`shared.json` 的 `pinnedSpaces` 含該 space 的 id；再按一次圖釘消失，id 從陣列移除。herdr-app 寫入 `shared.json` 會延遲（實測可達一分鐘以上），檢查檔案前先等它的修改時間更新。
 4. 右鍵未釘選的 space：選單含 Pin space 與 Close。右鍵已釘選的 space：含 Unpin space，**不含 Close**。點 Pin space 後圖釘立即出現。
 5. 已釘選且只有一個 tab 的 space 按 `cmd-w`：tab 與 space 都還在，跳「Space 已釘選」警告。未釘選的 space 按 `cmd-w`：tab 被關掉。
 6. 已釘選且有兩個以上 tab 的 space 按 `cmd-w`：關掉目前的 tab，space 還在。
 7. 對已釘選的 space 按 `cmd-shift-p` 輸入 `close`：沒有 Close space；只剩一個 tab 時也沒有 Close tab。對未釘選的 space 輸入 `close`：有 Close space 與 Close tab。
 8. 狀態列右下角顯示 `pinned-palette` 綁定的按鍵（例如 `⌘⇧P  commands`），點擊後開出的是 `pinned-palette`。
 9. 把側欄拖窄到小於 160px：已釘選的 space 在編號後有較小的圖釘。
+10. 在跑 Claude Code 的 agent 上按右鍵：選單開在滑鼠位置，「複製 ID」右側顯示的 ID 與該 terminal 裡 `echo $HC_TERMINAL_ID` 相同；「複製 hc send 指令」貼上是 `hc send <ID> `；「複製 Claude session ID」貼上的值與 `~/.claude/sessions/<pid>.json` 的 `sessionId` 相同。前景不是 Claude Code 的 agent（例如 Codex）上，最後一項顯示「不是 Claude Code」且不能點；Claude Code 結束後 status 會清空、那一列會從清單消失，所以只用 Claude Code 時看不到這個狀態，可改用 `hc get <ID>` 取前景 pid，確認 `~/.claude/sessions/<pid>.json` 不存在時 `claudeSession()` 回傳 `null`。

@@ -8,7 +8,8 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 This package contains modified copies of files from the Herdr desktop app
 (https://github.com/herdrdev/herdr-app), which is licensed under the Apache
-License, Version 2.0. The copies are based on herdr-app 0.1.12. Each modified
+License, Version 2.0. The copies are based on herdr-app 0.1.12, except
+mods/pinned-agents, which is based on herdr-app 0.1.21. Each modified
 file below states in its header that it was changed (the layout is JSON and
 cannot carry comments, so it is listed here instead), and RECIPE.md describes
 every change.
@@ -17,6 +18,7 @@ every change.
   mods/pinned-menu/main.js      modified copy of defaults/mods/menu/main.js
   mods/pinned-status/main.js    modified copy of defaults/mods/workspace-status/main.js
   mods/pinned-palette/main.js   modified copy of defaults/frame/palette/main.js
+  mods/pinned-agents/main.js    modified copy of defaults/mods/agents/main.js
   layouts/pinned.json           modified copy of defaults/layouts/main.json
 
 The matching mod.json files record their source in "cloned_from".
